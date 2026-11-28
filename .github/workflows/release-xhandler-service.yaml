@@ -54,7 +54,7 @@ jobs:
     timeout-minutes: 110
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/create-github-app-token@v3.3.0
+      - uses: actions/create-github-app-token@v3.4.0
         id: app-token
         with:
           app-id: ${{ vars.OPENUBL_BOT_ID }}
@@ -85,7 +85,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
       - if: ${{ steps.wait.outputs.timed_out == 'true' }}
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         id: wait-token
         with:
           app-id: ${{ vars.OPENUBL_BOT_ID }}
