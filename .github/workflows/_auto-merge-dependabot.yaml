@@ -2,8 +2,8 @@ name: Auto-merge Dependabot PRs
 
 # Approves Dependabot PRs and enables auto-merge; the merge happens only once the required
 # checks on main (ci) pass. Calls this repo's own reusable workflow by its @main reference, not
-# `./`: under pull_request a local reference resolves to the PR's version, so a Dependabot PR
-# bumping an action in it would run that new version with the bot key. See README.md.
+# `./`, so it keeps running main's reviewed version, as under pull_request_target: under
+# pull_request a local reference resolves to the PR's version. See README.md.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
