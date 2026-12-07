@@ -10,15 +10,17 @@ name: Auto-merge Dependabot PRs
 # read secrets from the Dependabot store, so OPENUBL_BOT_KEY must exist there as well as in the
 # Actions store.
 #
-# Caller (must use pull_request_target and grant the permissions; see README.md):
+# Callers trigger it on `pull_request`, as GitHub documents for Dependabot automation
+# (pull_request_target is blocked by default on public repositories). GITHUB_TOKEN only reads the
+# Dependabot metadata, so the caller grants read permissions; see README.md:
 #
 #   on:
-#     pull_request_target:
+#     pull_request:
 #       types: [opened, synchronize, reopened]
 #       branches: [main]
 #   permissions:
-#     contents: write
-#     pull-requests: write
+#     contents: read
+#     pull-requests: read
 #   jobs:
 #     auto-merge:
 #       uses: project-openubl/release-tools/.github/workflows/auto-merge-dependabot.yaml@main
@@ -39,9 +41,8 @@ on:
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
-    # pull_request_target runs in the base-repo context with a write token (Dependabot's own
-    # pull_request token is read-only). Restrict to Dependabot PRs from this same repo.
-    # Nothing from the PR head is checked out or executed.
+    # Only runs triggered by Dependabot itself, on a PR from this same repo: those are the runs
+    # that get the Dependabot secrets. Nothing from the PR head is checked out or executed.
     if: github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - name: Fetch Dependabot metadata
