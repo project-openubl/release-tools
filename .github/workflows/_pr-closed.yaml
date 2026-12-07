@@ -1,7 +1,7 @@
 name: PR Closed
 
 on:
-  pull_request_target:
+  pull_request:
     branches:
       - main
     types:
@@ -12,6 +12,8 @@ jobs:
     permissions:
       pull-requests: write
       contents: write
-    if: github.event.pull_request.merged == true
+    # A PR from a fork gets no secrets and a read-only token under pull_request: cherry-pick those
+    # by hand.
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository
     secrets: inherit
     uses: ./.github/workflows/cherry-pick.yaml

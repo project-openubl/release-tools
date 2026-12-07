@@ -178,19 +178,23 @@ merged only after the repository's **required status checks** pass, so CI stays 
 
 This repository uses it too, via [`_auto-merge-dependabot.yaml`](./.github/workflows/_auto-merge-dependabot.yaml).
 
-To opt in, add `.github/workflows/auto-merge-dependabot.yaml` to your repository:
+To opt in, add `.github/workflows/auto-merge-dependabot.yaml` to your repository. It triggers on
+`pull_request`, as GitHub documents for
+[Dependabot automation](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions):
+GitHub blocks `pull_request_target` on public repositories by default. The approval and the merge
+use the bot token, so `GITHUB_TOKEN` only needs read access:
 
 ```yaml
 name: Auto-merge Dependabot PRs
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
 
 jobs:
   auto-merge:
@@ -207,7 +211,7 @@ Requirements:
 1. **Org (once):** the bot App (needs Contents, Pull requests and Workflows read/write) is installed
    on the repository, the `OPENUBL_BOT_ID` variable is visible to it, and the `OPENUBL_BOT_KEY`
    secret exists in **both** the Actions and the **Dependabot** secret stores (Dependabot-triggered
-   runs can only read Dependabot secrets).
+   runs can only read Dependabot secrets; they can read Actions variables).
 2. **Repository settings:** "Allow auto-merge" is enabled.
 3. **Branch protection / ruleset on `main`:** the CI checks are marked as *required*. Without
    required checks, auto-merge merges the PR immediately.
@@ -226,7 +230,7 @@ To opt in, add `.github/workflows/verify-pr-title.yaml` to your repository:
 name: Verify PR title
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
