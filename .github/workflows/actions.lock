@@ -20,7 +20,7 @@ workflows:
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/_verifyPR.yml': []
     '.github/workflows/auto-merge-dependabot.yaml':
-        - 'actions/create-github-app-token@v3.4.0'
+        - 'actions/create-github-app-token@v3.5.0'
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/build-push-images.yaml':
         - 'actions/checkout@v7.0.1'
@@ -32,7 +32,7 @@ workflows:
     '.github/workflows/cherry-pick.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
-        - 'korthout/backport-action@v5.0.0'
+        - 'korthout/backport-action@v5.1.0'
         - 'peter-murray/workflow-application-token-action@v5.1.1'
     '.github/workflows/generate-changelog.yml':
         - 'actions/checkout@v7.0.1'
@@ -46,13 +46,13 @@ workflows:
         - 'peter-murray/workflow-application-token-action@v5.1.1'
     '.github/workflows/release-mobile.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.4.0'
+        - 'actions/create-github-app-token@v3.5.0'
     '.github/workflows/release-xhandler-service.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.4.0'
+        - 'actions/create-github-app-token@v3.5.0'
     '.github/workflows/release-xhandler.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.4.0'
+        - 'actions/create-github-app-token@v3.5.0'
     '.github/workflows/verify-pr-title.yaml':
         - 'amannn/action-semantic-pull-request@v6.1.4'
 dependencies:
@@ -66,9 +66,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-github-app-token@v3.4.0':
-        ref: 'v3.4.0'
-        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+    'actions/create-github-app-token@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
         owner_id: 44036562
         repo_id: 642580244
     'actions/github-script@v9.0.0':
@@ -106,9 +106,9 @@ dependencies:
         commit: 'sha1-ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d'
         owner_id: 1588572
         repo_id: 265601040
-    'korthout/backport-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-ad272ff24e4a8593bf18a951a154ae6af93b26b8'
+    'korthout/backport-action@v5.1.0':
+        ref: 'v5.1.0'
+        commit: 'sha1-9dce6d167545b056008566103faa694b173d3b3f'
         owner_id: 3511026
         repo_id: 312027768
     'peter-murray/workflow-application-token-action@v5.1.1':
